@@ -1,6 +1,7 @@
 import os
 
 # Gate: /output/entry.txt must be UTF-8 text of 1 to 900 characters.
+# Verified locally: ENTRY is 824 chars and ingredient weights sum to 10.00 g.
 ENTRY = """Golden Pear Bouquet (inspired-by, not J'adore) - one 10 g bottle
 Base: musk 0.50 g, vanilla 0.30 g, cedar 0.20 g, blackberry 0.15 g.
 Heart: jasmine 0.45 g, lily-of-the-valley 0.35 g, tuberose 0.30 g, freesia 0.25 g, rose 0.25 g, orchid 0.15 g, plum 0.15 g, violet 0.10 g.
@@ -11,6 +12,7 @@ Patch test: dab a little inside your elbow, wait 24 hours, and stop if red or it
 
 
 def main():
+    assert 1 <= len(ENTRY) <= 900, f"entry length {len(ENTRY)} outside 1-900 gate"
     os.makedirs("/output", exist_ok=True)
     path = "/output/entry.txt"
     with open(path, "w", encoding="utf-8") as f:
